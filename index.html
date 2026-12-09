@@ -1,962 +1,141 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Jimin Panganiban | Information Technology</title>
-
-<link href="bootstrap/bootstrap.min.css" rel="stylesheet">
-<link rel="icon" type="png" href="assets/jimin-panganiban.png" />
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
-
-<style>
-  html, body {
-    height: 100%;
-  }
-
-  body {
-    display: flex;
-    flex-direction: column;
-    transition: 0.3s;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 14px;
-  }
-
-  .page-wrap {
-    flex: 1;
-    max-width: 1200px;
-  }
-
-  .card-box {
-    border-radius: 10px;
-    border: 1px solid rgba(100, 116, 139, 0.25);
-    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-    animation: card-reveal 0.55s ease both;
-  }
-
-  .card-box:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-  }
-
-  .theme-dark {
-    background: #101317;
-    color: #eef2f7;
-  }
-
-  .theme-dark .card-box {
-    background: #161b22;
-    border-color: rgba(148, 163, 184, 0.2);
-  }
-
-  .theme-light {
-    background: #f4f6f8;
-    color: #12161c;
-  }
-
-  .theme-light .card-box {
-    background: #ffffff;
-    border-color: rgba(148, 163, 184, 0.35);
-  }
-
-  .muted {
-    color: #9ca3af;
-  }
-
-  /* dark mode toggle */
-  .theme-toggle-btn {
-    width: 50px;
-    height: 50px;
-    min-width: 50px;
-    min-height: 50px;
-    border-radius: 12px;
-    border: 2px solid rgba(100, 109, 122, 0.3);
-    background: rgba(148, 163, 184, 0.08);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .theme-toggle-btn:hover {
-    transform: scale(1.08);
-    border-color: rgba(148, 163, 184, 0.5);
-    background: rgba(148, 163, 184, 0.12);
-  }
-
-  .theme-toggle-btn:active {
-    transform: scale(0.95);
-  }
-
-  .theme-light .theme-toggle-btn {
-    color: #fbbf24;
-    box-shadow: 0 0 15px rgba(251, 191, 36, 0.15);
-  }
-
-  .theme-dark .theme-toggle-btn {
-    color: #60a5fa;
-    box-shadow: 0 0 15px rgba(96, 165, 250, 0.15);
-  }
-
-  .theme-toggle-btn i {
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
-  }
-
-  .timeline {
-    position: relative;
-    padding-left: 32px;
-  }
-
-  .timeline-item {
-    position: relative;
-    margin-bottom: 32px;
-    padding-left: 16px;
-  }
-
-  .timeline-item:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    left: -24px;
-    top: 24px;
-    width: 2px;
-    height: calc(100% + 8px);
-    background: linear-gradient(
-      to bottom,
-      rgba(96, 165, 250, 0.4),
-      rgba(148, 163, 184, 0.1)
-    );
-  }
-
-  .timeline-item::after {
-    content: "";
-    position: absolute;
-    left: -31px;
-    top: 2px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: rgba(148, 163, 184, 0.2);
-    border: 3px solid currentColor;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.08);
-  }
-
-  .timeline-item.latest::after {
-    width: 18px;
-    height: 18px;
-    left: -31px;
-    top: 2px;
-    background: linear-gradient(135deg, #60a5fa, #2563eb);
-    border-color: #1e40af;
-    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.2);
-  }
-
-  .theme-light .timeline-item.latest::after {
-    background: linear-gradient(135deg, #60a5fa, #2563eb);
-    border-color: #1e40af;
-    box-shadow: 0 0 12px rgba(37, 99, 235, 0.3);
-  }
-
-  .theme-dark .timeline-item.latest::after {
-    background: linear-gradient(135deg, #60a5fa, #3b82f6);
-    border-color: #0ea5e9;
-    box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
-  }
-
-  .profile-image-wrap {
-    width: 130px;
-    height: 140px;
-    position: relative;
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .profile-img {
-    width: 130px;
-    height: 140px;
-    object-fit: cover;
-    border-radius: 8px;
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
-
-  .profile-img-default {
-    opacity: 1;
-  }
-
-  .profile-img-hover {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-  }
-
-  .profile-image-wrap:hover .profile-img-default {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-
-  .profile-image-wrap:hover .profile-img-hover {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-
-  .verified {
-    color: #3b82f6;
-    font-size: 16px;
-    margin-left: 4px;
-  }
-
-  .name-row {
-    font-size: 38px;
-    line-height: 1.1;
-  }
-
-  .title-line {
-    margin-top: 15px;
-    font-size: 20px;
-    font-weight: 500;
-  }
-
-  .action-btn {
-    border-radius: 8px;
-    font-size: 13px;
-    padding: 0.45rem 0.9rem;
-  }
-
-  .btn-dark-cta {
-    background: #0f1114;
-    color: #fff;
-    border: 1px solid #0f1114;
-  }
-
-  .btn-dark-cta:hover {
-    background: #000;
-    color: #fff;
-  }
-
-  .btn-soft {
-    border: 1px solid rgba(148, 163, 184, 0.45);
-    color: inherit;
-    background: transparent;
-  }
-
-  .btn-soft:hover {
-    background: rgba(148, 163, 184, 0.13);
-    color: inherit;
-  }
-
-  .section-title {
-    font-size: 24px !important;
-    font-weight: 700;
-    margin-bottom: 1rem;
-  }
-
-  .body-copy {
-    font-size: 15px;
-    line-height: 1.7;
-    color: inherit;
-    opacity: 0.88;
-  }
-
-  .education-text {
-    font-size: 18px;
-    margin-top: 15px;
-    font-weight: 500;
-  }
-
-  .exp-role {
-    font-size: 16px;
-    font-weight: 600;
-    margin-top: 10px;
-  }
-
-  .exp-company {
-    font-size: 16px;
-    opacity: 0.85;
-    margin-left: 10px;
-  }
-
-  .exp-year {
-    font-size: 15px;
-    font-weight: 500;
-    opacity: 0.8;
-    margin-top: 10px;
-    white-space: nowrap;
-  }
-
-  .tech-title {
-    font-size: 16px;
-    font-weight: 600;
-  }
-
-  .stack-chip {
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    border-radius: 8px;
-    padding: 0.28rem 0.7rem;
-    font-size: 15px;
-    display: inline-block;
-    margin: 0.2rem 0.15rem;
-    background: rgba(148, 163, 184, 0.08);
-  }
-
-  .view-all-link {
-    text-decoration: none;
-    color: inherit;
-    opacity: 0.75;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .view-all-link:hover {
-    opacity: 1;
-  }
-
-  .view-all-link i {
-    transition: transform 0.25s ease;
-  }
-
-  .view-all-link:hover i {
-    transform: translateX(4px);
-  }
-
-  .cert-item {
-    border-radius: 8px;
-    background: rgba(148, 163, 184, 0.16);
-    padding: 0.7rem 0.75rem 0.7rem;
-    height: 100%;
-  }
-
-  .cert-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-
-  @media (max-width: 991.98px) {
-    .cert-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 575.98px) {
-    .cert-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .name-row {
-      font-size: clamp(24px, 7vw, 38px);
-    }
-
-    .title-line {
-      margin-top: 12px;
-      font-size: clamp(16px, 4.5vw, 20px);
-    }
-
-    .section-title {
-      font-size: clamp(18px, 5vw, 24px) !important;
-      margin-bottom: 0.75rem;
-    }
-
-    .exp-role {
-      font-size: clamp(14px, 4vw, 16px);
-    }
-
-    .exp-company {
-      font-size: clamp(14px, 4vw, 16px);
-      margin-left: 16px;
-    }
-
-    .exp-year {
-      font-size: clamp(13px, 3.5vw, 15px);
-      white-space: normal;
-    }
-
-    .education-text {
-      font-size: clamp(16px, 4.5vw, 18px);
-    }
-
-    .tech-title {
-      font-size: clamp(14px, 4vw, 16px);
-    }
-
-    .stack-chip {
-      padding: 0.24rem 0.55rem;
-      font-size: clamp(12px, 3.5vw, 15px);
-    }
-
-    .action-btn {
-      font-size: clamp(11px, 3vw, 13px);
-      padding: 0.4rem 0.7rem;
-    }
-
-    .profile-image-wrap {
-      width: clamp(100px, 25vw, 130px);
-      height: clamp(110px, 28vw, 140px);
-    }
-
-    .profile-img {
-      width: 100%;
-      height: 100%;
-    }
-
-    .d-flex.gap-4.align-items-center.flex-wrap {
-      gap: 1rem !important;
-    }
-
-    .page-wrap {
-      max-width: 100%;
-    }
-
-    .card-box {
-      padding: 1rem !important;
-    }
-
-    .timeline {
-      padding-left: 24px;
-    }
-
-    .timeline-item {
-      margin-bottom: 24px;
-      padding-left: 12px;
-    }
-
-    .timeline-item::after {
-      left: -22px;
-      width: 16px;
-      height: 16px;
-    }
-
-    .timeline-item:not(:last-child)::before {
-      left: -20px;
-      height: calc(100% + 4px);
-    }
-  }
-
-  @media (max-width: 380px) {
-    .name-row {
-      font-size: clamp(20px, 6vw, 24px);
-    }
-
-    .title-line {
-      font-size: clamp(14px, 4vw, 16px);
-      margin-top: 8px;
-    }
-
-    .section-title {
-      font-size: clamp(16px, 4.5vw, 20px) !important;
-    }
-
-    .profile-image-wrap {
-      width: clamp(85px, 22vw, 100px);
-      height: clamp(95px, 26vw, 110px);
-    }
-
-    .d-flex.gap-4.align-items-center.flex-wrap {
-      gap: 0.75rem !important;
-    }
-
-    .card-box {
-      border-radius: 8px;
-      padding: 0.75rem !important;
-    }
-
-    .outside-copy {
-      font-size: clamp(13px, 3.5vw, 15px);
-    }
-
-    .view-all-link {
-      font-size: clamp(11px, 3vw, 13px);
-    }
-
-    .timeline {
-      padding-left: 20px;
-    }
-
-    .timeline-item::after {
-      left: -18px;
-      width: 14px;
-      height: 14px;
-    }
-  }
-
-  @media (max-width: 575.98px) {
-    .theme-toggle-btn {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      min-height: 48px;
-      font-size: 22px;
-    }
-  }
-
-  @media (max-width: 380px) {
-    .theme-toggle-btn {
-      width: 46px;
-      height: 46px;
-      min-width: 46px;
-      min-height: 46px;
-      font-size: 20px;
-    }
-  }
-
-  .cert-preview-link {
-    display: block;
-    cursor: zoom-in;
-  }
-
-  .cert-preview {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 0.55rem;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .cert-item:hover .cert-preview {
-    transform: scale(1.02);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
-  }
-
-  .cert-title {
-    font-size: 15px;
-    font-weight: 600;
-  }
-
-  .cert-meta {
-    font-size: 13px;
-    opacity: 0.85;
-  }
-
-  .theme-light .btn-dark-cta {
-    background: #111827;
-    color: #fff;
-    border-color: #111827;
-  }
-
-  /* DARK MODE = BLUE */
-.theme-dark .btn-dark-cta{
-  background: #2563eb;
-  color: #fff;
-  border-color: #2563eb;
-}
-
-  .theme-dark .btn-soft {
-    color: #e5e7eb;
-  }
-
-  .theme-dark .cert-meta {
-    color: #cbd5e1;
-  }
-
-  .theme-light .btn-soft {
-    color: #111827;
-  }
-  .contact-email {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .outside-copy {
-    font-size: 15px;
-    line-height: 1.65;
-    opacity: 0.9;
-  }
-
-  .outside-slider {
-    position: relative;
-  }
-
-  .outside-viewport {
-    overflow: hidden;
-    border-radius: 12px;
-    position: relative;
-    background: rgba(148, 163, 184, 0.06);
-    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.12);
-  }
-
-  .theme-dark .outside-viewport {
-    background: rgba(15, 23, 42, 0.35);
-    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.1);
-  }
-
-  .gallery-arrow {
-    position: absolute;
-    top: 50%;
-    left: auto;
-    right: auto;
-    transform: translateY(-50%);
-    z-index: 2;
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.15rem;
-    line-height: 1;
-    color: #fff;
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(6px);
-    cursor: pointer;
-    transition: background 0.25s ease, transform 0.2s ease, opacity 0.2s ease;
-  }
-
-  .gallery-arrow:hover:not(:disabled) {
-    background: rgba(15, 23, 42, 0.78);
-    transform: translateY(-50%) scale(1.05);
-  }
-
-  .gallery-arrow:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  }
-
-  .gallery-arrow-prev {
-    left: 10px;
-  }
-
-  .gallery-arrow-next {
-    right: 10px;
-  }
-
-  .outside-track {
-    display: flex;
-    width: max-content;
-    gap: 12px;
-    padding: 10px 56px;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-  }
-
-  .outside-item {
-    flex: 0 0 auto;
-    width: clamp(160px, 25vw, 240px);
-    height: clamp(120px, 18vw, 180px);
-    object-fit: cover;
-    border-radius: 10px;
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-    cursor: pointer;
-  }
-
-  .outside-item:hover {
-    transform: scale(1.04);
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.2);
-  }
-
-  .theme-dark .outside-item:hover {
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  }
-
-  @keyframes slide-right {
-    from { transform: translateX(-50%); }
-    to { transform: translateX(0%); }
-  }
-
-  @keyframes card-reveal {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* FOOTER */
-  .footer {
-    text-align: center;
-    font-size: 16px;
-    color: #6b7280;
-    padding: 20px 0;
-    position: relative;
-    margin-top: auto;
-    width: 100%;
-  }
-
-  /* GRADIENT LINE */
-  .footer::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 85%;
-    height: 1px;
-    background: linear-gradient(
-      to right,
-      transparent,
-      rgba(148,163,184,0.6),
-      transparent
-    );
-  }
-
-  .img-modal {
-    position: fixed;
-    inset: 0;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.82);
-    z-index: 9999;
-    padding: 1rem;
-    padding-top: max(1rem, env(safe-area-inset-top));
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
-  }
-
-  .img-modal.show {
-    display: flex;
-  }
-
-  .img-modal-stage {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    flex: 1 1 auto;
-    min-height: 0;
-    padding: 0 4.25rem;
-    box-sizing: border-box;
-  }
-
-  .img-modal-content {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: min(92vw, 980px);
-    max-height: calc(100vh - 7.5rem);
-    object-fit: contain;
-    object-position: center;
-    border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
-    background: rgba(15, 23, 42, 0.35);
-  }
-
-  .modal-arrow {
-    position: absolute;
-    top: 50%;
-    left: auto;
-    right: auto;
-    transform: translateY(-50%);
-    z-index: 2;
-    width: 52px;
-    height: 52px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.35rem;
-    line-height: 1;
-    color: #fff;
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(8px);
-    cursor: pointer;
-    transition: background 0.25s ease, transform 0.2s ease;
-  }
-
-  .modal-arrow:hover {
-    background: rgba(15, 23, 42, 0.85);
-    transform: translateY(-50%) scale(1.05);
-  }
-
-  .modal-arrow-prev {
-    left: max(10px, env(safe-area-inset-left));
-  }
-
-  .modal-arrow-next {
-    right: max(10px, env(safe-area-inset-right));
-  }
-
-  .modal-index {
-    position: absolute;
-    top: max(12px, env(safe-area-inset-top));
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.72);
-    color: white;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-  }
-
-  .modal-message {
-    position: absolute;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.72);
-    color: rgba(255, 255, 255, 0.92);
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 15px;
-  }
-
-  .modal-message kbd {
-    display: inline-block;
-    padding: 0.1rem 0.35rem;
-    margin: 0 0.1rem;
-    font-size: 0.85em;
-    color: #e5e7eb;
-    background: rgba(0, 0, 0, 0.35);
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  @media (max-width: 576px) {
-    .img-modal-stage {
-      padding: 0 3rem;
-    }
-
-    .img-modal-content {
-      max-height: calc(100vh - 6.5rem);
-    }
-
-    .modal-arrow {
-      width: 44px;
-      height: 44px;
-      font-size: 1.15rem;
-    }
-  }
-
-
-
-  
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Jim Godwin Panganiban — Information Technology and Admin Support from City of Calaca, Batangas.">
+  <title>Jimin Panganiban | Information Technology</title>
+  <link rel="icon" type="image/jpeg" href="assets/jimin-panganiban.jpg">
+
+  <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="bootstrap/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+
+  <!-- Theme.js muna para siya una mag load -->
+  <script src="js/theme.js"></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/lightbox.js" defer></script>
+  <script src="js/index.js" defer></script>
+  <script src="js/music.js" defer></script>
 </head>
 
-<body class="theme-light" id="body">
+<body>
 
-<div class="container page-wrap py-4 py-md-5">
+<main class="container page-wrap py-4 py-md-5">
 
-  <div class="card-box p-3 p-md-4 shadow-sm mb-3">
+  <!-- Profile Header -->
+  <header class="card-box card-box--hero mb-3 reveal">
+    <div class="hero-top">
 
-    <div class="d-flex justify-content-between align-items-start top-header gap-3">
-
-      <div class="d-flex gap-4 align-items-center flex-wrap">
-
+      <div class="hero-identity">
         <div class="profile-image-wrap">
-          <img src="assets/jimin-panganiban.jpg" class="profile-img profile-img-default" alt="Profile image">
-          <img src="assets/1jimin-panganiban2.png" class="profile-img profile-img-hover" alt="Profile image hover">
+          <img src="assets/jimin-panganiban.jpg" class="profile-img profile-img-default" alt="Jim Godwin Panganiban">
+          <img src="assets/1jimin-panganiban2.png" class="profile-img profile-img-hover" alt="" aria-hidden="true">
         </div>
 
         <div>
-          <h1 class="fs-3 fw-bold mb-1 name-row">
+          <h1 class="name-row">
             Jim Godwin Panganiban
-            <i class="bi bi-patch-check-fill verified"></i>
+            <i class="bi bi-patch-check-fill verified" title="Verified" aria-hidden="true"></i>
           </h1>
-
-          <div class="sub-text fs-6 mb-1">
-            <i class="bi bi-geo-alt-fill me-1"></i> City of Calaca, Batangas, Philippines
+          <div class="location">
+            <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i> City of Calaca, Batangas, Philippines
           </div>
+          <div class="title-line">Information Technology | Admin Support</div>
 
-          <div class="title-line">
-            Information Technology | Admin Support
-          </div>
+          <!-- music.js -->
+          <button type="button" class="music-pill" id="musicPlayer" aria-label="Play music" hidden>
+            <i class="bi bi-play music-icon" id="musicIcon" aria-hidden="true"></i>
+            <span class="music-title" id="musicTitle"></span>
+            <span class="music-artist" id="musicArtist"></span>
+          </button>
         </div>
       </div>
 
-      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle dark mode" type="button">
-        <i class="bi bi-moon" id="themeIcon"></i>
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch to dark mode" aria-pressed="false">
+        <i class="bi bi-sun" id="themeIcon" aria-hidden="true"></i>
       </button>
 
     </div>
 
-    <div class="d-flex gap-2 mt-3 flex-wrap">
-
-      <a href="https://drive.google.com/file/d/1b7yF_y-tBemYpyizlx24UYizHdBeMspQ/view?usp=drive_link" 
-          class="btn action-btn btn-dark-cta fw-bold fs-6" 
-          target="_blank" 
-          rel="noopener noreferrer">
-          <i class="bi bi-download me-2"></i> Download Resume
+    <div class="hero-actions">
+      <a href="https://drive.google.com/file/d/1b7yF_y-tBemYpyizlx24UYizHdBeMspQ/view?usp=drive_link"
+         class="btn action-btn btn-dark-cta" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-download" aria-hidden="true"></i> Download Resume
       </a>
-
-
-      <a href="mailto:jimgodwinpanganiban@gmail.com" class="btn action-btn btn-soft fw-bold fs-6 contact-email">
-        <i class="bi bi-envelope me-2"></i> jimgodwinpanganiban@gmail.com
+      <a href="mailto:jimgodwinpanganiban@gmail.com" class="btn action-btn btn-soft">
+        <i class="bi bi-envelope" aria-hidden="true"></i> jimgodwinpanganiban@gmail.com
       </a>
-
     </div>
-
-  </div>
+  </header>
 
   <div class="row g-3 g-md-4">
+
+    <!-- ===================== ABOUT ===================== -->
     <div class="col-12 col-lg-5">
-      <div class="card-box p-3 p-md-4 h-100">
+      <section class="card-box reveal">
         <h2 class="section-title">About me</h2>
         <p class="body-copy mb-3">
-          I'm a Bachelor of Information Technology Graduate Class of 2025. I am Passionate about technology and committed to continuous learning.
+          I'm a Bachelor of Information Technology graduate, Class of 2025. I am passionate about technology and committed to continuous learning.
         </p>
         <p class="body-copy mb-0">
-          I used technology to leverage my daily life, streamline tasks, and accomplish work more efficiently. 
-          With the guidance of people and technology, I continue to learn new things, improve my skills, and contribute to organizational success
+          I use technology to improve my daily life, streamline tasks, and accomplish work more efficiently.
+          With the guidance of people and technology, I continue to learn new things, improve my skills, and contribute to organizational success.
         </p>
-      </div>
+      </section>
     </div>
 
+    <!-- ===================== WORK EXPERIENCE ===================== -->
     <div class="col-12 col-lg-7">
-      <div class="card-box p-3 p-md-4 h-100">
+      <section class="card-box reveal">
         <h2 class="section-title">Work Experience</h2>
-
-        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
-          <div>
-            <div class="exp-role"> • Administrative Officer II</div>
-            <div class="exp-company">Schools Division Office of Calaca City</div>
-          </div>
-          <div class="exp-year">Sep 2026 - Present</div>
-        </div>
-
-        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
-          <div>
-            <div class="exp-role"> • Office Staff</div>
-            <div class="exp-company">LGU Calaca City</div>
-          </div>
-          <div class="exp-year">Nov 2025 - Aug 2026</div>
-        </div>
-
-        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
-          <div>
-            <div class="exp-role"> • Administrative Support (IT)</div>
-            <div class="exp-company">Schools Division Office of Batangas City</div>
-          </div>
-          <div class="exp-year">Aug 2025 - Oct 2025</div>
-        </div>
-      </div>
+        <ul class="exp-list">
+          <li class="exp-item">
+            <div>
+              <div class="exp-role">Administrative Officer II</div>
+              <div class="exp-company">Schools Division Office of Calaca City</div>
+            </div>
+            <div class="exp-year">Sep 2026 - Present</div>
+          </li>
+          <li class="exp-item">
+            <div>
+              <div class="exp-role">Office Staff</div>
+              <div class="exp-company">LGU Calaca City</div>
+            </div>
+            <div class="exp-year">Nov 2025 - Aug 2026</div>
+          </li>
+          <li class="exp-item">
+            <div>
+              <div class="exp-role">Administrative Support (IT)</div>
+              <div class="exp-company">Schools Division Office of Batangas City</div>
+            </div>
+            <div class="exp-year">Aug 2025 - Oct 2025</div>
+          </li>
+        </ul>
+      </section>
     </div>
 
+    <!-- ===================== EDUCATION ===================== -->
     <div class="col-12 col-lg-5">
-      <div class="card-box p-3 p-md-4 h-100">
+      <section class="card-box reveal">
         <h2 class="section-title">Education</h2>
-        <div class="education-text">
-          BS Information Technology
-          <div class="fs-6 mt-1 fw-normal">STI College Balayan</div>
-          <div class="fs-6 fw-normal mt-1">Cum Laude</div>
-          <div class="fs-6 fw-normal mt-1">2021 - 2025</div>
-        </div>
-      </div>
+        <div class="education-degree">BS Information Technology</div>
+        <div class="education-detail">STI College Balayan</div>
+        <div class="education-detail">Cum Laude</div>
+        <div class="education-detail">2021 - 2025</div>
+      </section>
     </div>
 
+    <!-- ===================== SKILLS ===================== -->
     <div class="col-12 col-lg-7">
-      <div class="card-box p-3 p-md-4 h-100">
-        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-          <h2 class="section-title mb-0">Skills</h2>
-          <a href="tools.html" class="view-all-link">View All <i class="bi bi-chevron-right"></i></a>
+      <section class="card-box reveal">
+        <div class="section-head">
+          <h2 class="section-title">Skills</h2>
+          <a href="tools.html" class="view-all-link">View All <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
         </div>
-        <div class="tech-title fw-bold mt-3 mb-2">Tools & Technologies</div>
-        <div class="mb-0">
+        <div class="tech-title">Tools &amp; Technologies</div>
+        <div>
           <span class="stack-chip">MS Office</span>
           <span class="stack-chip">Canva</span>
           <span class="stack-chip">HTML</span>
@@ -965,275 +144,93 @@
           <span class="stack-chip">PHP</span>
           <span class="stack-chip">MySQL</span>
         </div>
-      </div>
+      </section>
     </div>
 
+    <!-- ===================== CERTIFICATIONS ===================== -->
     <div class="col-12">
-      <div class="card-box p-3 p-md-4 h-100">
-        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-          <h2 class="section-title mb-0">Certifications</h2>
-          <a href="certifications.html" class="view-all-link">View All <i class="bi bi-chevron-right"></i></a>
+      <section class="card-box reveal">
+        <div class="section-head">
+          <h2 class="section-title">Certifications</h2>
+          <a href="certifications.html" class="view-all-link">View All <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
         </div>
         <div class="cert-grid">
           <div class="cert-item">
-            <a href="#" class="cert-preview-link" data-preview="assets/certificates/google-it-support.png">
-              <img src="assets/certificates/google-it-support.png" class="cert-preview" alt="Google IT Support certificate">
+            <a href="assets/certificates/google-it-support.png" class="cert-preview-link" data-lightbox="certs">
+              <img src="assets/certificates/google-it-support.png" class="cert-preview" alt="Google IT Support certificate" loading="lazy">
             </a>
             <div class="cert-title">Google IT Support</div>
-            <div class="cert-meta mt-1">Google - Coursera • 2026</div>
+            <div class="cert-meta">Google - Coursera • 2026</div>
           </div>
           <div class="cert-item">
-            <a href="#" class="cert-preview-link" data-preview="assets/certificates/google-ai.png">
-              <img src="assets/certificates/google-ai.png" class="cert-preview" alt="Google AI Professional certificate">
+            <a href="assets/certificates/google-ai.png" class="cert-preview-link" data-lightbox="certs">
+              <img src="assets/certificates/google-ai.png" class="cert-preview" alt="Google AI Professional certificate" loading="lazy">
             </a>
             <div class="cert-title">Google AI Professional</div>
-            <div class="cert-meta mt-1">Google - Coursera • 2026</div>
+            <div class="cert-meta">Google - Coursera • 2026</div>
           </div>
           <div class="cert-item">
-            <a href="#" class="cert-preview-link" data-preview="assets/certificates/web-development-using-php-and-mysql.png">
-              <img src="assets/certificates/web-development-using-php-and-mysql.png" class="cert-preview" alt="Web Development using PHP and MySQL certificate">
+            <a href="assets/certificates/web-development-using-php-and-mysql.png" class="cert-preview-link" data-lightbox="certs">
+              <img src="assets/certificates/web-development-using-php-and-mysql.png" class="cert-preview" alt="Web Development Using PHP and MySQL certificate" loading="lazy">
             </a>
             <div class="cert-title">Web Development Using PHP and MySQL</div>
-            <div class="cert-meta mt-1">Department of Information Technology and Communication • 2026</div>
+            <div class="cert-meta">Department of Information and Communications Technology • 2026</div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
 
+    <!-- ===================== GALLERY ===================== -->
     <div class="col-12">
-      <div class="card-box p-3 p-md-4 h-100">
-        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-          <h2 class="section-title mb-0">Gallery (Beyond the Screen)</h2>
-        </div>
-        <p class="outside-copy mb-3">
-          Because a portfolio shouldn’t just be about work, here’s a peek at the random photos of mine.
+      <section class="card-box reveal">
+        <h2 class="section-title">Gallery (Beyond the Screen)</h2>
+        <p class="outside-copy">
+          Because a portfolio shouldn’t just be about work, here’s a peek at some random photos of mine.
         </p>
-        <div class="outside-slider">
-          <div class="outside-viewport" id="galleryViewport" aria-roledescription="carousel">
-            <button type="button" class="gallery-arrow gallery-arrow-prev" id="galleryLeft" aria-label="Show previous gallery photos">
-              <i class="bi bi-chevron-left" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="gallery-arrow gallery-arrow-next" id="galleryRight" aria-label="Show next gallery photos">
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </button>
-            <div class="outside-track" id="galleryTrackEl">
-              <img src="assets/gallery/picture1.jpg" class="outside-item" alt="Travel destination" data-index="0" loading="eager" decoding="async">
-              <img src="assets/gallery/picture3.jpg" class="outside-item" alt="Basketball" data-index="2" loading="lazy" decoding="async">
-              <img src="assets/gallery/picture4.jpg" class="outside-item" alt="Gym Workout" data-index="3" loading="lazy" decoding="async">
-              <img src="assets/gallery/picture6.jpg" class="outside-item" alt="Coffee with friends" data-index="5" loading="lazy" decoding="async">
-              <img src="assets/gallery/picture7.jpg" class="outside-item" alt="Graduation Selfie" data-index="6" loading="lazy" decoding="async">
-            </div>
+        <div class="outside-viewport" id="galleryViewport" aria-roledescription="carousel" aria-label="Photo gallery">
+          <button type="button" class="gallery-arrow gallery-arrow-prev" id="galleryLeft" aria-label="Show previous photos">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="gallery-arrow gallery-arrow-next" id="galleryRight" aria-label="Show next photos">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+
+          <!-- To add a photo: copy one <a> line and change both image paths + alt text -->
+          <div class="outside-track" id="galleryTrack">
+            <a href="assets/gallery/picture1.jpg" class="outside-item" data-lightbox="gallery"><img src="assets/gallery/picture1.jpg" alt="Travel destination" decoding="async"></a>
+            <a href="assets/gallery/picture3.jpg" class="outside-item" data-lightbox="gallery"><img src="assets/gallery/picture3.jpg" alt="Basketball" loading="lazy" decoding="async"></a>
+            <a href="assets/gallery/picture4.jpg" class="outside-item" data-lightbox="gallery"><img src="assets/gallery/picture4.jpg" alt="Gym workout" loading="lazy" decoding="async"></a>
+            <a href="assets/gallery/picture6.jpg" class="outside-item" data-lightbox="gallery"><img src="assets/gallery/picture6.jpg" alt="Coffee with friends" loading="lazy" decoding="async"></a>
+            <a href="assets/gallery/picture7.jpg" class="outside-item" data-lightbox="gallery"><img src="assets/gallery/picture7.jpg" alt="Graduation selfie" loading="lazy" decoding="async"></a>
           </div>
         </div>
-      </div>
+      </section>
     </div>
 
   </div>
-</div>
+</main>
 
-  <div class="footer">
-    © 2026 Jim Godwin Panganiban. All Rights Reserved.
-  </div>
+<footer class="footer">
+  © <span data-current-year>2026</span> Jim Godwin Panganiban. All Rights Reserved.
+</footer>
 
-<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Image preview">
-  <div class="modal-index" id="modalIndex">1 / 7</div>
-  <button type="button" class="modal-arrow modal-arrow-prev" id="modalLeft" aria-label="Previous image">
+<!-- ===================== IMAGE POPUP (lightbox.js) ===================== -->
+<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+  <div class="modal-pill modal-index" id="modalIndex">1 / 1</div>
+  <button type="button" class="modal-btn modal-close" id="modalClose" aria-label="Close preview">
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
+  </button>
+  <button type="button" class="modal-btn modal-arrow modal-arrow-prev" id="modalLeft" aria-label="Previous image">
     <i class="bi bi-chevron-left" aria-hidden="true"></i>
   </button>
   <div class="img-modal-stage">
-    <img id="imgModalContent" class="img-modal-content" src="" alt="Gallery image">
+    <img id="imgModalContent" class="img-modal-content" src="data:," alt="">
   </div>
-  <button type="button" class="modal-arrow modal-arrow-next" id="modalRight" aria-label="Next image">
+  <button type="button" class="modal-btn modal-arrow modal-arrow-next" id="modalRight" aria-label="Next image">
     <i class="bi bi-chevron-right" aria-hidden="true"></i>
   </button>
-  <div class="modal-message" id="modalHint">Use arrow keys to navigate · <kbd>Esc</kbd> to close</div>
+  <div class="modal-pill modal-message" id="modalHint">Use arrow keys to navigate · <kbd>Esc</kbd> to close</div>
 </div>
-
-<script>
-function toggleTheme() {
-  const body = document.getElementById("body");
-  const themeIcon = document.getElementById("themeIcon");
-
-  body.classList.toggle("theme-light");
-  body.classList.toggle("theme-dark");
-
-  if (body.classList.contains("theme-light")) {
-    themeIcon.className = "bi bi-sun";
-    localStorage.setItem("theme", "light");
-  } else {
-    themeIcon.className = "bi bi-moon";
-    localStorage.setItem("theme", "dark");
-  }
-}
-
-window.onload = () => {
-  const body = document.getElementById("body");
-  const themeIcon = document.getElementById("themeIcon");
-  const savedTheme = localStorage.getItem("theme");
-
-  if (savedTheme === "dark") {
-    body.classList.remove("theme-light");
-    body.classList.add("theme-dark");
-    themeIcon.className = "bi bi-moon";
-  } else {
-    body.classList.add("theme-light");
-    body.classList.remove("theme-dark");
-    themeIcon.className = "bi bi-sun";
-  }
-
-  const GALLERY_GAP_PX = 12;
-
-  const galleryImages = document.querySelectorAll(".outside-item");
-  const galleryViewport = document.getElementById("galleryViewport");
-  const galleryTrack = document.getElementById("galleryTrackEl");
-  const galleryLeft = document.getElementById("galleryLeft");
-  const galleryRight = document.getElementById("galleryRight");
-
-  function galleryStepWidth() {
-    if (!galleryImages.length) return GALLERY_GAP_PX;
-    return galleryImages[0].offsetWidth + GALLERY_GAP_PX;
-  }
-
-  function galleryMaxTranslate() {
-    const viewW = galleryViewport.clientWidth;
-    const trackW = galleryTrack.scrollWidth;
-    return Math.max(0, trackW - viewW);
-  }
-
-  let galleryTranslate = 0;
-
-  function syncGalleryArrows() {
-    const maxT = galleryMaxTranslate();
-    const eps = 0.5;
-    galleryLeft.disabled = galleryTranslate <= eps;
-    galleryRight.disabled = galleryTranslate >= maxT - eps;
-  }
-
-  function applyGalleryTransform() {
-    const maxT = galleryMaxTranslate();
-    galleryTranslate = Math.min(Math.max(0, galleryTranslate), maxT);
-    galleryTrack.style.transform = `translateX(-${galleryTranslate}px)`;
-    syncGalleryArrows();
-  }
-
-  galleryLeft.addEventListener("click", () => {
-    galleryTranslate -= galleryStepWidth();
-    applyGalleryTransform();
-  });
-
-  galleryRight.addEventListener("click", () => {
-    galleryTranslate += galleryStepWidth();
-    applyGalleryTransform();
-  });
-
-  window.addEventListener(
-    "resize",
-    () => {
-      requestAnimationFrame(applyGalleryTransform);
-    },
-    { passive: true }
-  );
-
-  requestAnimationFrame(applyGalleryTransform);
-
-  galleryImages.forEach((img) => {
-    if (img.complete) return;
-    img.addEventListener("load", () => requestAnimationFrame(applyGalleryTransform), { once: true });
-  });
-
-  const imgModal = document.getElementById("imgModal");
-  const imgModalContent = document.getElementById("imgModalContent");
-  const modalIndex = document.getElementById("modalIndex");
-  const modalHint = document.getElementById("modalHint");
-  const modalLeft = document.getElementById("modalLeft");
-  const modalRight = document.getElementById("modalRight");
-  let currentModalIndex = 0;
-  let isGalleryModal = false;
-
-  function openModal(src, index) {
-    imgModalContent.src = src;
-    imgModalContent.alt = galleryImages[index]?.alt || "Gallery image";
-    currentModalIndex = index;
-    modalIndex.textContent = `${index + 1} / ${galleryImages.length}`;
-    modalIndex.hidden = false;
-    modalLeft.hidden = false;
-    modalRight.hidden = false;
-    modalHint.hidden = false;
-    imgModal.classList.add("show");
-    isGalleryModal = true;
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeModal() {
-    imgModal.classList.remove("show");
-    imgModalContent.src = "";
-    imgModalContent.alt = "";
-    isGalleryModal = false;
-    document.body.style.overflow = "";
-    modalIndex.hidden = false;
-    modalLeft.hidden = false;
-    modalRight.hidden = false;
-    modalHint.hidden = false;
-  }
-
-  function navigateModal(direction) {
-    if (!isGalleryModal) return;
-    currentModalIndex = (currentModalIndex + direction + galleryImages.length) % galleryImages.length;
-    const node = galleryImages[currentModalIndex];
-    imgModalContent.src = node.src;
-    imgModalContent.alt = node.alt || "Gallery image";
-    modalIndex.textContent = `${currentModalIndex + 1} / ${galleryImages.length}`;
-  }
-
-  modalLeft.addEventListener("click", (e) => {
-    e.stopPropagation();
-    navigateModal(-1);
-  });
-  modalRight.addEventListener("click", (e) => {
-    e.stopPropagation();
-    navigateModal(1);
-  });
-
-  galleryImages.forEach((img, index) => {
-    img.addEventListener("click", () => openModal(img.src, index));
-  });
-
-  document.addEventListener("click", (event) => {
-    const certTrigger = event.target.closest(".cert-preview-link");
-    if (certTrigger) {
-      event.preventDefault();
-      const imageSrc = certTrigger.getAttribute("data-preview");
-      const certAlt = certTrigger.querySelector("img")?.getAttribute("alt") || "Certificate";
-      imgModalContent.src = imageSrc;
-      imgModalContent.alt = certAlt;
-      modalIndex.hidden = true;
-      modalLeft.hidden = true;
-      modalRight.hidden = true;
-      modalHint.hidden = true;
-      imgModal.classList.add("show");
-      isGalleryModal = false;
-      document.body.style.overflow = "hidden";
-      return;
-    }
-
-    const clickedStageArea = event.target.closest(".img-modal-stage") && event.target !== imgModalContent;
-    if (event.target === imgModal || clickedStageArea) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (!imgModal.classList.contains("show")) return;
-    if (event.key === "ArrowLeft" && isGalleryModal) {
-      navigateModal(-1);
-    } else if (event.key === "ArrowRight" && isGalleryModal) {
-      navigateModal(1);
-    } else if (event.key === "Escape") {
-      closeModal();
-    }
-  });
-};
-</script>
 
 </body>
 </html>

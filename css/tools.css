@@ -1,0 +1,104 @@
+/* ==========================================================================
+   tools.css — Tools / Softwares page only
+   (Back link, page title, footer and theme colors are in common.css)
+   ========================================================================== */
+
+.tech-card {
+  height: 100%;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.tech-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.tech-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Category icon gets a soft colored badge that bounces on hover */
+.tech-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--accent);
+  background: rgba(59, 130, 246, 0.1);
+  transition: transform 0.35s var(--ease-bounce);
+}
+
+.tech-card:hover .tech-icon {
+  transform: rotate(-8deg) scale(1.12);
+}
+
+.chip {
+  display: inline-block;
+  margin: 3px;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  color: var(--text);
+  transition: transform 0.25s var(--ease-out), background 0.2s ease, border-color 0.2s ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--chip-bg-hover);
+}
+
+/* chips pop in one after another when their card appears */
+.is-visible .chip {
+  animation: pop-in 0.4s var(--ease-bounce) backwards;
+  animation-delay: calc(0.2s + var(--i, 0) * 60ms);
+}
+
+@media (max-width: 575.98px) {
+  .tech-card {
+    padding: 1rem;
+  }
+
+  .tech-header {
+    margin-bottom: 10px;
+    font-size: clamp(13px, 3.5vw, 15px);
+  }
+
+  .chip {
+    margin: 2px;
+    padding: 5px 8px;
+    font-size: clamp(11px, 3vw, 13px);
+  }
+}
+
+@media (max-width: 380px) {
+  .tech-card {
+    padding: 0.75rem;
+  }
+
+  .tech-header {
+    font-size: clamp(12px, 3vw, 14px);
+  }
+
+  .chip {
+    padding: 4px 6px;
+    font-size: clamp(10px, 2.8vw, 12px);
+  }
+}

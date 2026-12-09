@@ -1,0 +1,405 @@
+/* ==========================================================================
+   common.css — shared by every page
+   1. Theme colors (light = default, dark)
+   2. Base layout
+   3. Back link (sub-pages)
+   4. Footer
+   5. Image lightbox (popup viewer)
+   6. Animations
+   ========================================================================== */
+
+
+/* ---------- 1. Theme colors ----------------------------------------------
+   Change a color here and it updates everywhere.                         */
+:root,
+[data-theme="light"] {
+  --bg: #f4f6f8;
+  --text: #12161c;
+  --text-muted: #6b7280;
+  --link-muted: #374151;
+
+  --card-bg: #ffffff;
+  --card-border: rgba(148, 163, 184, 0.35);
+  --card-shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.08);
+
+  --chip-bg: #ffffff;
+  --chip-bg-hover: #f1f5f9;
+  --chip-border: rgba(148, 163, 184, 0.35);
+
+  --accent: #2563eb;
+  --footer-line: rgba(148, 163, 184, 0.6);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #101317;
+  --text: #eef2f7;
+  --text-muted: #9ca3af;
+  --link-muted: #e5e7eb;
+
+  --card-bg: #161b22;
+  --card-border: rgba(148, 163, 184, 0.2);
+  --card-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+  --chip-bg: #1f2933;
+  --chip-bg-hover: #2d3748;
+  --chip-border: rgba(148, 163, 184, 0.2);
+
+  --accent: #3b82f6;
+  --footer-line: rgba(148, 163, 184, 0.3);
+
+  color-scheme: dark;
+}
+
+
+/* ---------- 2. Base layout ---------------------------------------------- */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.page-wrap {
+  flex: 1;
+  max-width: 1200px;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 575.98px) {
+  .page-wrap {
+    max-width: 100%;
+  }
+}
+
+
+/* ---------- 3. Back link (Tools & Certifications pages) ----------------- */
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--link-muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.back-home i {
+  transition: transform 0.28s var(--ease-out);
+}
+
+.back-home:hover {
+  color: var(--accent);
+  transform: translateX(-2px);
+}
+
+.back-home:hover i {
+  transform: translateX(-4px);
+}
+
+/* Page heading on sub-pages */
+.page-title {
+  font-size: 34px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+@media (max-width: 575.98px) {
+  .back-home {
+    font-size: clamp(13px, 3.5vw, 15px);
+    gap: 4px;
+  }
+
+  .page-title {
+    font-size: clamp(24px, 7vw, 34px);
+  }
+
+  .page-subtitle {
+    font-size: clamp(13px, 3.5vw, 15px);
+  }
+}
+
+@media (max-width: 380px) {
+  .page-title {
+    font-size: clamp(20px, 6vw, 24px);
+  }
+}
+
+
+/* ---------- 4. Footer --------------------------------------------------- */
+.footer {
+  position: relative;
+  width: 100%;
+  margin-top: auto;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* Fading gradient line above the footer */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--footer-line), transparent);
+}
+
+
+/* ---------- 5. Image lightbox ------------------------------------------- */
+.img-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+
+  /* hidden state (fades in when .is-open is added) */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.img-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.img-modal-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  padding: 0 4.25rem;
+}
+
+.img-modal-content {
+  display: block;
+  max-width: min(92vw, 980px);
+  max-height: calc(100vh - 7.5rem);
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  background: rgba(15, 23, 42, 0.35);
+
+  /* zoom-in when the modal opens */
+  transform: scale(0.94);
+  opacity: 0;
+  transition: transform 0.35s var(--ease-out), opacity 0.3s ease;
+}
+
+.img-modal.is-open .img-modal-content {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* quick fade while switching to the next/previous image */
+.img-modal.is-open .img-modal-content.is-swapping {
+  opacity: 0;
+  transform: scale(0.98);
+  transition-duration: 0.15s;
+}
+
+/* Shared style for the round buttons (arrows + close) */
+.modal-btn {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  line-height: 1;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.modal-btn:hover {
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.modal-arrow {
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  font-size: 1.35rem;
+  transform: translateY(-50%);
+}
+
+.modal-arrow:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.modal-arrow-prev {
+  left: max(10px, env(safe-area-inset-left));
+}
+
+.modal-arrow-next {
+  right: max(10px, env(safe-area-inset-right));
+}
+
+.modal-close {
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 42px;
+  height: 42px;
+  font-size: 1.1rem;
+}
+
+.modal-close:hover {
+  transform: rotate(90deg);
+}
+
+.modal-pill {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(15, 23, 42, 0.72);
+  white-space: nowrap;
+}
+
+.modal-index {
+  top: max(12px, env(safe-area-inset-top));
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.modal-message {
+  bottom: max(16px, env(safe-area-inset-bottom));
+  font-size: 15px;
+}
+
+.modal-message kbd {
+  display: inline-block;
+  margin: 0 0.1rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85em;
+  color: #e5e7eb;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+/* the [hidden] attribute must win over display rules above */
+.img-modal [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 576px) {
+  .img-modal-stage {
+    padding: 0 3rem;
+  }
+
+  .img-modal-content {
+    max-height: calc(100vh - 6.5rem);
+  }
+
+  .modal-arrow {
+    width: 44px;
+    height: 44px;
+    font-size: 1.15rem;
+  }
+
+  /* touch devices: swipe instead, so hide the keyboard hint */
+  .modal-message {
+    display: none;
+  }
+}
+
+
+/* ---------- 6. Animations ----------------------------------------------- */
+
+/* Scroll reveal: elements with .reveal fade/slide up when they scroll into
+   view (common.js adds .is-visible). Uses the `translate` property so it
+   never fights with the `transform` used by hover effects.              */
+.js .reveal {
+  opacity: 0;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  animation: reveal-up 0.7s var(--ease-out) var(--reveal-delay, 0s) backwards;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Small "pop" used by chips and icons */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Respect users who turn off animations in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+  }
+}
